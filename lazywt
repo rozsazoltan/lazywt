@@ -1,0 +1,3 @@
+#!/bin/sh
+# Launch the Worktrunk TUI using git-wt as its backend.
+WT_TUI_WT_BIN=git-wt exec wt-tui "$@"
