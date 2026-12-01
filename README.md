@@ -2,8 +2,7 @@ lazywt — launch the Worktrunk TUI with git-wt as its backend.
 
 ## Requirements
 
-- `wt-tui` on `PATH`
-- `git-wt` on `PATH`
+- `git-wt` on `PATH`, or `wt` as a fallback
 
 ## Install
 
@@ -31,8 +30,8 @@ Add the matching line to `$PROFILE`, `.bashrc` or `.zshrc` to load it in every s
 
 ## Behavior
 
-Every wrapper sets `WT_TUI_WT_BIN=git-wt` and forwards all arguments to `wt-tui`, which launches the Worktrunk TUI with `git-wt` as its backend.
+Every wrapper runs `git-wt switch` with the given arguments, or `wt switch` when `git-wt` is not available. Called without arguments, `switch` opens the interactive worktree picker.
 
 ## Releases
 
-Tags use CalVer, for example `v2026.12.1`. Pushing a `v*` tag publishes the assets that `bin install` selects from.
+Tags use CalVer, for example `v2026.12.2`. Pushing a `v*` tag publishes the assets that `bin install` selects from.

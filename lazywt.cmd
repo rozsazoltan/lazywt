@@ -1,4 +1,8 @@
 @echo off
-rem Launch the Worktrunk TUI using git-wt as its backend.
-set "WT_TUI_WT_BIN=git-wt.exe"
-wt-tui.exe %*
+rem Launch the Worktrunk TUI, preferring git-wt over wt.
+where git-wt >nul 2>nul
+if %errorlevel%==0 (
+    git-wt switch %*
+) else (
+    wt switch %*
+)

@@ -1,4 +1,8 @@
-# Launch the Worktrunk TUI using git-wt as its backend.
+# Launch the Worktrunk TUI, preferring git-wt over wt.
 lazywt() {
-    WT_TUI_WT_BIN=git-wt wt-tui "$@"
+    if command -v git-wt >/dev/null 2>&1; then
+        git-wt switch "$@"
+    else
+        wt switch "$@"
+    fi
 }

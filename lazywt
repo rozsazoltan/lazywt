@@ -1,3 +1,6 @@
 #!/bin/sh
-# Launch the Worktrunk TUI using git-wt as its backend.
-WT_TUI_WT_BIN=git-wt exec wt-tui "$@"
+# Launch the Worktrunk TUI, preferring git-wt over wt.
+if command -v git-wt >/dev/null 2>&1; then
+    exec git-wt switch "$@"
+fi
+exec wt switch "$@"

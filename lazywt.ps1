@@ -1,5 +1,9 @@
-# Launch the Worktrunk TUI using git-wt as its backend.
+# Launch the Worktrunk TUI, preferring git-wt over wt.
 function lazywt {
-    $env:WT_TUI_WT_BIN = "git-wt.exe"
-    & wt-tui.exe @args
+    if (Get-Command git-wt -ErrorAction SilentlyContinue) {
+        git-wt switch @args
+    }
+    else {
+        wt switch @args
+    }
 }
